@@ -1,0 +1,68 @@
+# Production Configuration Example
+# Copy this file to application-prod.properties and update with your values
+# DO NOT commit application-prod.properties to version control
+
+# Server Configuration
+server.port=${PORT:8080}
+
+# Database Configuration
+spring.datasource.url=jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:CulinaryPlatformDB}?useSSL=true&requireSSL=true&serverTimezone=UTC
+spring.datasource.username=${DB_USERNAME:root}
+spring.datasource.password=${DB_PASSWORD:your_secure_password}
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+
+# Connection Pool Settings
+spring.datasource.hikari.maximum-pool-size=20
+spring.datasource.hikari.minimum-idle=5
+spring.datasource.hikari.connection-timeout=30000
+spring.datasource.hikari.idle-timeout=600000
+spring.datasource.hikari.max-lifetime=1800000
+
+# JPA/Hibernate Configuration
+spring.jpa.hibernate.ddl-auto=validate
+spring.jpa.show-sql=false
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.MySQLDialect
+spring.jpa.properties.hibernate.format_sql=false
+spring.jpa.properties.hibernate.jdbc.batch_size=20
+spring.jpa.properties.hibernate.order_inserts=true
+spring.jpa.properties.hibernate.order_updates=true
+
+# Thymeleaf Configuration
+spring.thymeleaf.cache=true
+spring.thymeleaf.enabled=true
+
+# Logging Configuration
+logging.level.root=WARN
+logging.level.com.culinaryapp=INFO
+logging.level.org.springframework.web=WARN
+logging.level.org.hibernate=WARN
+logging.file.name=logs/application.log
+logging.file.max-size=10MB
+logging.file.max-history=30
+
+# Security Configuration
+spring.security.user.name=${ADMIN_USERNAME:admin}
+spring.security.user.password=${ADMIN_PASSWORD:change_this_password}
+
+# Actuator Configuration (for monitoring)
+management.endpoints.web.exposure.include=health,info,metrics
+management.endpoint.health.show-details=when-authorized
+
+# Disable H2 Console in Production
+spring.h2.console.enabled=false
+
+# Error Handling
+server.error.include-message=never
+server.error.include-binding-errors=never
+server.error.include-stacktrace=never
+server.error.include-exception=false
+
+# Session Configuration
+server.servlet.session.timeout=30m
+server.servlet.session.cookie.http-only=true
+server.servlet.session.cookie.secure=true
+
+# Compression
+server.compression.enabled=true
+server.compression.mime-types=text/html,text/xml,text/plain,text/css,text/javascript,application/javascript,application/json
+server.compression.min-response-size=1024
